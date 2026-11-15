@@ -21,7 +21,19 @@
   .tag { font-size:12px; color:var(--mut); margin-bottom:8px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; }
   .row { display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
   .ans { font-weight:700; font-size:18px; color:var(--ok); }
-  .ans.hidden { display:none; }
+  .rv { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .rv.hidden { display:none; }
+  .who { display:flex; gap:6px; }
+  .who button { font-size:13px; padding:4px 10px; }
+  .who button.hit { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .who button.hit::before { content:"✓ "; }
+  .placar h2 { margin:0 0 12px; font-size:18px; }
+  .placar table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  .placar th, .placar td { padding:8px 6px; border-bottom:1px solid var(--bd); text-align:center; }
+  .placar th:first-child, .placar td:first-child { text-align:left; }
+  .placar tr.lead td { color:var(--ok); font-weight:700; }
+  .placar .big { font-size:20px; font-weight:700; }
+  .placar .msg { margin:12px 0 0; font-weight:600; }
   .ans small { display:block; font-weight:400; font-size:12px; color:var(--warn); }
   nav { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:16px; }
   nav a { width:34px; text-align:center; padding:3px 0; border:1px solid var(--bd); border-radius:6px; color:var(--tx); text-decoration:none; font-size:12px; background:var(--card); }
@@ -39,6 +51,11 @@
   <p class="note">Questões 01–45 Linguagens · 46–90 Ciências Humanas. Gabarito <b>extraoficial</b> (Estratégia, Memorize e Filadd conferidos entre si). O oficial do INEP sai até 30/11.</p>
   <nav id="nav"></nav>
   <div id="list"></div>
+  <section class="card placar" id="placar">
+    <h2>Placar final</h2>
+    <div id="placarBody"></div>
+    <div class="row"><button id="reset">Zerar placar</button></div>
+  </section>
 </main>
 <script>
 const ITEMS = [{"kind":"ing","n":1,"img":"img/ing01.webp","parts":1},{"kind":"ing","n":2,"img":"img/ing02.webp","parts":1},{"kind":"ing","n":3,"img":"img/ing03.webp","parts":1},{"kind":"ing","n":4,"img":"img/ing04.webp","parts":1},{"kind":"ing","n":5,"img":"img/ing05.webp","parts":1},{"kind":"esp","n":1,"img":"img/esp01.webp","parts":1},{"kind":"esp","n":2,"img":"img/esp02.webp","parts":1},{"kind":"esp","n":3,"img":"img/esp03.webp","parts":1},{"kind":"esp","n":4,"img":"img/esp04.webp","parts":1},{"kind":"esp","n":5,"img":"img/esp05.webp","parts":1},{"kind":"q","n":6,"img":"img/q06.webp","parts":1},{"kind":"q","n":7,"img":"img/q07.webp","parts":2},{"kind":"q","n":8,"img":"img/q08.webp","parts":1},{"kind":"texto","img":"img/texto_p6.webp"},{"kind":"q","n":9,"img":"img/q09.webp","parts":1},{"kind":"q","n":10,"img":"img/q10.webp","parts":1},{"kind":"q","n":11,"img":"img/q11.webp","parts":1},{"kind":"q","n":12,"img":"img/q12.webp","parts":1},{"kind":"q","n":13,"img":"img/q13.webp","parts":1},{"kind":"q","n":14,"img":"img/q14.webp","parts":1},{"kind":"q","n":15,"img":"img/q15.webp","parts":1},{"kind":"q","n":16,"img":"img/q16.webp","parts":1},{"kind":"q","n":17,"img":"img/q17.webp","parts":1},{"kind":"q","n":18,"img":"img/q18.webp","parts":1},{"kind":"q","n":19,"img":"img/q19.webp","parts":1},{"kind":"q","n":20,"img":"img/q20.webp","parts":2},{"kind":"q","n":21,"img":"img/q21.webp","parts":1},{"kind":"q","n":22,"img":"img/q22.webp","parts":1},{"kind":"q","n":23,"img":"img/q23.webp","parts":1},{"kind":"q","n":24,"img":"img/q24.webp","parts":1},{"kind":"q","n":25,"img":"img/q25.webp","parts":1},{"kind":"q","n":26,"img":"img/q26.webp","parts":1},{"kind":"q","n":27,"img":"img/q27.webp","parts":1},{"kind":"q","n":28,"img":"img/q28.webp","parts":1},{"kind":"q","n":29,"img":"img/q29.webp","parts":2},{"kind":"q","n":30,"img":"img/q30.webp","parts":1},{"kind":"q","n":31,"img":"img/q31.webp","parts":1},{"kind":"q","n":32,"img":"img/q32.webp","parts":2},{"kind":"q","n":33,"img":"img/q33.webp","parts":1},{"kind":"q","n":34,"img":"img/q34.webp","parts":1},{"kind":"q","n":35,"img":"img/q35.webp","parts":2},{"kind":"q","n":36,"img":"img/q36.webp","parts":1},{"kind":"q","n":37,"img":"img/q37.webp","parts":1},{"kind":"q","n":38,"img":"img/q38.webp","parts":1},{"kind":"q","n":39,"img":"img/q39.webp","parts":1},{"kind":"q","n":40,"img":"img/q40.webp","parts":1},{"kind":"q","n":41,"img":"img/q41.webp","parts":1},{"kind":"q","n":42,"img":"img/q42.webp","parts":1},{"kind":"q","n":43,"img":"img/q43.webp","parts":1},{"kind":"q","n":44,"img":"img/q44.webp","parts":2},{"kind":"q","n":45,"img":"img/q45.webp","parts":1},{"kind":"texto","img":"img/texto_p20.webp"},{"kind":"q","n":46,"img":"img/q46.webp","parts":1},{"kind":"q","n":47,"img":"img/q47.webp","parts":1},{"kind":"q","n":48,"img":"img/q48.webp","parts":1},{"kind":"q","n":49,"img":"img/q49.webp","parts":1},{"kind":"q","n":50,"img":"img/q50.webp","parts":1},{"kind":"q","n":51,"img":"img/q51.webp","parts":1},{"kind":"q","n":52,"img":"img/q52.webp","parts":1},{"kind":"q","n":53,"img":"img/q53.webp","parts":1},{"kind":"q","n":54,"img":"img/q54.webp","parts":1},{"kind":"q","n":55,"img":"img/q55.webp","parts":1},{"kind":"q","n":56,"img":"img/q56.webp","parts":1},{"kind":"q","n":57,"img":"img/q57.webp","parts":1},{"kind":"q","n":58,"img":"img/q58.webp","parts":1},{"kind":"q","n":59,"img":"img/q59.webp","parts":1},{"kind":"q","n":60,"img":"img/q60.webp","parts":1},{"kind":"q","n":61,"img":"img/q61.webp","parts":1},{"kind":"q","n":62,"img":"img/q62.webp","parts":1},{"kind":"q","n":63,"img":"img/q63.webp","parts":1},{"kind":"q","n":64,"img":"img/q64.webp","parts":1},{"kind":"q","n":65,"img":"img/q65.webp","parts":2},{"kind":"q","n":66,"img":"img/q66.webp","parts":1},{"kind":"q","n":67,"img":"img/q67.webp","parts":1},{"kind":"q","n":68,"img":"img/q68.webp","parts":2},{"kind":"q","n":69,"img":"img/q69.webp","parts":1},{"kind":"q","n":70,"img":"img/q70.webp","parts":1},{"kind":"q","n":71,"img":"img/q71.webp","parts":1},{"kind":"q","n":72,"img":"img/q72.webp","parts":2},{"kind":"q","n":73,"img":"img/q73.webp","parts":1},{"kind":"q","n":74,"img":"img/q74.webp","parts":1},{"kind":"q","n":75,"img":"img/q75.webp","parts":1},{"kind":"q","n":76,"img":"img/q76.webp","parts":1},{"kind":"q","n":77,"img":"img/q77.webp","parts":2},{"kind":"q","n":78,"img":"img/q78.webp","parts":1},{"kind":"q","n":79,"img":"img/q79.webp","parts":1},{"kind":"q","n":80,"img":"img/q80.webp","parts":1},{"kind":"q","n":81,"img":"img/q81.webp","parts":1},{"kind":"q","n":82,"img":"img/q82.webp","parts":1},{"kind":"q","n":83,"img":"img/q83.webp","parts":1},{"kind":"q","n":84,"img":"img/q84.webp","parts":1},{"kind":"q","n":85,"img":"img/q85.webp","parts":1},{"kind":"q","n":86,"img":"img/q86.webp","parts":1},{"kind":"q","n":87,"img":"img/q87.webp","parts":1},{"kind":"q","n":88,"img":"img/q88.webp","parts":1},{"kind":"q","n":89,"img":"img/q89.webp","parts":1},{"kind":"q","n":90,"img":"img/q90.webp","parts":1}];
@@ -52,6 +69,53 @@ const list = document.getElementById('list'), nav = document.getElementById('nav
 let lang = 'ing';
 try { lang = localStorage.getItem('enem26-lang') || 'ing'; } catch (e) {}
 langSel.value = lang;
+
+// Placar: acertos marcados por pessoa, guardados pelo número da questão (1–90).
+const PLAYERS = [{ id: 'lucas', name: 'Lucas' }, { id: 'gabriela', name: 'Gabriela' }];
+let score = { lucas: {}, gabriela: {} };
+try { score = Object.assign(score, JSON.parse(localStorage.getItem('enem26-placar')) || {}); } catch (e) {}
+function saveScore() { try { localStorage.setItem('enem26-placar', JSON.stringify(score)); } catch (e) {} }
+
+// Questões reveladas, guardadas para continuar de onde parou.
+let revealed = null;
+try { revealed = JSON.parse(localStorage.getItem('enem26-reveladas')); } catch (e) {}
+if (!revealed) {
+  // Primeira vez com esta versão: deduz as reveladas pelos acertos já marcados
+  // (tudo entre o primeiro e o último acerto de cada área).
+  revealed = {};
+  const hits = PLAYERS.flatMap(p => Object.keys(score[p.id]).map(Number));
+  for (const [from, to] of [[1, 45], [46, 90]]) {
+    const inArea = hits.filter(n => n >= from && n <= to);
+    if (inArea.length) for (let n = Math.min(...inArea); n <= Math.max(...inArea); n++) revealed[n] = true;
+  }
+}
+function saveRevealed() { try { localStorage.setItem('enem26-reveladas', JSON.stringify(revealed)); } catch (e) {} }
+saveRevealed();
+function setRevealed(n, on) { if (on) revealed[n] = true; else delete revealed[n]; }
+
+function count(id, from, to) { let t = 0; for (let n = from; n <= to; n++) if (score[id][n]) t++; return t; }
+function countRev(from, to) { let t = 0; for (let n = from; n <= to; n++) if (revealed[n]) t++; return t; }
+function renderPlacar() {
+  const rL = countRev(1, 45), rH = countRev(46, 90), rT = rL + rH;
+  const rows = PLAYERS.map(p => ({ ...p, ling: count(p.id, 1, 45), hum: count(p.id, 46, 90), tot: count(p.id, 1, 90) }));
+  const best = Math.max(...rows.map(r => r.tot));
+  const leaders = rows.filter(r => r.tot === best);
+  const msg = best === 0 ? 'Ninguém marcou acertos ainda.'
+    : leaders.length > 1 ? `Empate com ${best} acertos!`
+    : `${leaders[0].name} está na frente por ${best - Math.min(...rows.map(r => r.tot))}.`;
+  document.getElementById('placarBody').innerHTML = `<table>
+    <tr><th></th><th>Linguagens<br><small>01–45</small></th><th>Humanas<br><small>46–90</small></th><th>Total</th></tr>
+    ${rows.map(r => `<tr class="${best > 0 && r.tot === best && leaders.length === 1 ? 'lead' : ''}">
+      <td><b>${r.name}</b></td><td>${r.ling}/${rL}</td><td>${r.hum}/${rH}</td><td class="big">${r.tot}/${rT}</td></tr>`).join('')}
+    <tr><td>Reveladas</td><td>${rL} de 45</td><td>${rH} de 45</td><td>${rT} de 90</td></tr>
+  </table><p class="msg">${msg}</p>`;
+}
+document.getElementById('reset').onclick = () => {
+  if (!confirm('Zerar o placar de Lucas e Gabriela e ocultar todas as questões?')) return;
+  score = { lucas: {}, gabriela: {} }; saveScore();
+  document.querySelectorAll('.who button').forEach(b => b.classList.remove('hit'));
+  setAll(false);
+};
 
 function answerFor(kind, n) {
   if (kind === 'esp') return [ESP[n], null];
@@ -73,25 +137,39 @@ function render() {
     c.className = 'card'; c.id = 'q' + n;
     c.innerHTML = `<div class="tag">Questão ${num}${it.kind === 'ing' ? ' · Inglês' : it.kind === 'esp' ? ' · Espanhol' : ''}</div>
       <img loading="lazy" src="${it.img}" alt="Questão ${num}">
-      <div class="row"><button class="rev">Revelar</button>
-      <span class="ans hidden">Resposta: ${a}${note ? `<small>${note}</small>` : ''}</span></div>`;
-    const btn = c.querySelector('.rev'), ans = c.querySelector('.ans');
+      <div class="row"><button class="rev">${revealed[n] ? 'Ocultar' : 'Revelar'}</button>
+      <div class="rv${revealed[n] ? '' : ' hidden'}"><span class="ans">Resposta: ${a}${note ? `<small>${note}</small>` : ''}</span>
+      <div class="who" title="Clique em quem acertou">${PLAYERS.map(p =>
+        `<button data-p="${p.id}" class="${score[p.id][n] ? 'hit' : ''}">${p.name}</button>`).join('')}</div></div></div>`;
+    const btn = c.querySelector('.rev'), ans = c.querySelector('.rv');
     const link = document.createElement('a'); link.href = '#q' + n; link.textContent = num; nav.appendChild(link);
-    btn.onclick = () => { const h = ans.classList.toggle('hidden'); btn.textContent = h ? 'Revelar' : 'Ocultar'; link.classList.toggle('seen', !h); };
+    link.classList.toggle('seen', !!revealed[n]); c.dataset.n = n;
+    btn.onclick = () => {
+      const h = ans.classList.toggle('hidden'); btn.textContent = h ? 'Revelar' : 'Ocultar'; link.classList.toggle('seen', !h);
+      setRevealed(n, !h); saveRevealed(); renderPlacar();
+    };
+    c.querySelectorAll('.who button').forEach(b => b.onclick = () => {
+      const p = b.dataset.p, hit = b.classList.toggle('hit');
+      if (hit) score[p][n] = true; else delete score[p][n];
+      saveScore(); renderPlacar();
+    });
     list.appendChild(c);
   }
 }
 langSel.onchange = () => { lang = langSel.value; try { localStorage.setItem('enem26-lang', lang); } catch (e) {} render(); };
 function setAll(show) {
   document.querySelectorAll('.card').forEach(c => {
-    const ans = c.querySelector('.ans'), btn = c.querySelector('.rev'); if (!ans) return;
+    const ans = c.querySelector('.rv'), btn = c.querySelector('.rev'); if (!ans) return;
     ans.classList.toggle('hidden', !show); btn.textContent = show ? 'Ocultar' : 'Revelar';
+    setRevealed(Number(c.dataset.n), show);
   });
   nav.querySelectorAll('a').forEach(a => a.classList.toggle('seen', show));
+  saveRevealed(); renderPlacar();
 }
 document.getElementById('all').onclick = () => setAll(true);
 document.getElementById('none').onclick = () => setAll(false);
 render();
+renderPlacar();
 </script>
 </body>
 </html>
